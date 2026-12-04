@@ -36,10 +36,10 @@ Run from a clone of this repository, or install requirements from the extracted 
 
 **Bridge to advanced existing materials:**
 
-- [PyTorch tensor foundations](../ComputationalSignalBase/PyTorchTensorBasic/) — optional reinforcement after Notebook 02.
+- [PyTorch tensor foundations](../../ComputationalSignalBase/PyTorchTensorBasic/) — optional reinforcement after Notebook 02.
 - [Image segmentation](../SpatialPerceptionAnalysis/ImageSegmentation/) — optional classical and deep-learning comparison after Notebook 03.
-- [Simple MONAI 2D segmentation](../AdvancedMedicalAI/MedicalImageSegmentation/) — extra practice after Notebook 05.
-- [3D spleen CT segmentation with MONAI](../AdvancedMedicalAI/Volume3DSegmentation/3d_medical_image_segmentation_monai.ipynb) — **advanced capstone after Notebook 08**, large real data and GPU recommended.
+- [Simple MONAI 2D segmentation](../MedicalImageSegmentation/) — extra practice after Notebook 05.
+- [3D spleen CT segmentation with MONAI](../Volume3DSegmentation/3d_medical_image_segmentation_monai.ipynb) — **advanced capstone after Notebook 08**, large real data and GPU recommended.
 
 ## Self-assessment checklist
 
