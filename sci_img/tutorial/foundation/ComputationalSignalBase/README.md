@@ -19,9 +19,9 @@ Phase 01 builds those first two layers by hand.
 | # | Subfolder | Core topic | Notebooks | GPU needed? |
 |---|-----------|-----------|-----------|-------------|
 | 1 | [`PyTorchTensorBasic`](PyTorchTensorBasic/) | Tensors, DICOM, TIFF, volumetric I/O | `introduction_to_pytorch.ipynb`, `basic_operations.ipynb` | No |
-| 2 | [`FrequencyFiltering`](FrequencyFiltering/) | Convolution, Fourier transforms, image pyramids | `image_filtering.ipynb`, `image_filtering_notebook.ipynb`, `image_pyramids_and_frequency_domain.ipynb` | No |
-| 3 | [`ClassicalFeatureExtract`](ClassicalFeatureExtract/) | Edge detection (Canny, Sobel), Hough Transform | `conv_edge_detection.ipynb`, `line_curve_detection.ipynb` | No |
-| 4 | [`GeometryBasedClassification`](GeometryBasedClassification/) | GLCM texture, morphological features, SVM/k-NN | `geometry_based_classification.ipynb` | No |
+| 2 | *Moved to BiologyToBioimage* | Convolution, Fourier transforms, image pyramids | [`11_filtering_and_histograms.ipynb`](../../BiologyToBioimage/notebooks/11_filtering_and_histograms.ipynb), [`12_frequency_domain_and_scale.ipynb`](../../BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb) | No |
+| 3 | *Moved to BiologyToBioimage* | Edge detection (Canny, Sobel), Hough Transform | [`14_edges_lines_and_curves.ipynb`](../../BiologyToBioimage/notebooks/14_edges_lines_and_curves.ipynb) | No |
+| 4 | *Moved to BiologyToBioimage* | GLCM texture, morphological features, SVM/k-NN | [`15_classical_feature_based_classification.ipynb`](../../BiologyToBioimage/notebooks/15_classical_feature_based_classification.ipynb) | No |
 | 5 | [`CornerDetection`](CornerDetection/) | Harris, Shi-Tomasi, and FAST detectors; feature descriptors and matching | `corner_detection_tutorial.ipynb`, `feature_detectors_descriptors.ipynb` | No |
 | 6 | [`SpatialTransformations`](SpatialTransformations/) | Coordinate systems, 2D linear/affine/projective transforms, warping | `2d_transformations.ipynb` | No |
 
@@ -41,6 +41,8 @@ Everything in this series is eventually a tensor. This module demystifies the da
 
 ### Module 02 — Frequency Filtering & Image Pyramids
 
+> **Moved:** This module is now taught in BiologyToBioimage notebooks [11](../../BiologyToBioimage/notebooks/11_filtering_and_histograms.ipynb) and [12](../../BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb). The summary below describes the topic.
+
 The Fourier Transform reveals that an image is a sum of waves at different spatial frequencies — low frequencies carry coarse structure, high frequencies carry edges and noise. Understanding this decomposition makes filter design systematic: a Gaussian blur is a low-pass filter in the frequency domain; sharpening is amplifying high frequencies; bandpass filtering selects a meaningful frequency band and discards the rest.
 
 This module connects frequency-domain intuition to the spatial convolution kernels that CNN layers implement, and introduces image pyramids as multi-scale representations used later in registration (Phase 02) and cryoEM preprocessing (Phase 04).
@@ -51,6 +53,8 @@ This module connects frequency-domain intuition to the spatial convolution kerne
 
 ### Module 03 — Classical Feature Extraction: Edges, Lines & Curves
 
+> **Moved:** This module is now taught in BiologyToBioimage notebook [14](../../BiologyToBioimage/notebooks/14_edges_lines_and_curves.ipynb). The summary below describes the topic.
+
 Before a segmentation network can learn cell boundaries, those boundaries need to be represented somehow. This module shows how gradient operators (Sobel, Prewitt, Canny) detect intensity transitions at pixel resolution, and how the Hough Transform assembles scattered edge pixels into geometrically meaningful objects — straight lines for cell division axes, circles for nucleus detection.
 
 The deeper lesson is the explicit connection between hand-crafted convolution kernels and learned CNN filters: a 3×3 `Conv2d` layer is structurally identical to applying a Sobel filter, except the kernel values are optimised by gradient descent rather than designed by a human. That insight makes Phase 02's U-Net feel like a natural continuation rather than a black box.
@@ -60,6 +64,8 @@ The deeper lesson is the explicit connection between hand-crafted convolution ke
 ---
 
 ### Module 04 — Geometry-Based Classification of Bio-Images
+
+> **Moved:** This module is now taught in BiologyToBioimage notebook [15](../../BiologyToBioimage/notebooks/15_classical_feature_based_classification.ipynb). The summary below describes the topic.
 
 Given a segmented cell, how do you tell a mitochondrion from a lysosome without a GPU? This module answers that using the HeLa organelle dataset: compute GLCM texture features and morphological descriptors (`regionprops`) from each object, normalise the feature matrix, and classify with an SVM or k-NN. The result is a fully interpretable pipeline — you can inspect which features drive each prediction — that still achieves useful accuracy on ten organelle classes.
 

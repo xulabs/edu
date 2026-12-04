@@ -29,7 +29,7 @@ Case Study (Module 05 — clinical diagnostic assistant)
 | 4 | [`MedicalVisionLanguage`](MedicalVisionLanguage/) | BiomedCLIP, BLIP-2, LLaVA-1.5 on real medical images + Gradio demo | `multimodal_medical_imaging_tutorial.ipynb` | Yes |
 | 5 | [`ClinicalDiagnosticAssistant`](ClinicalDiagnosticAssistant/) | Simulated Transformer patch embedding and reasoning case study | `ai_driven_clinical_diagnostic_assistant.ipynb` | No |
 | 6 | [`MultimodalDeepLearning`](MultimodalDeepLearning/) | Image + clinical/tabular early, late, and cross-attention fusion baselines | `multimodal_deep_learning_medical_imaging_tutorial.ipynb` | No |
-| 7 | [`PromptableSegmentation`](PromptableSegmentation/) | Coordinate point/box prompt representation and MedSAM-guided lesion segmentation | `promptable_biomedical_lesion_segmentation.ipynb` | No |
+| 7 | *Moved to BiologyToBioimage* | Coordinate point/box prompt representation and MedSAM-guided lesion segmentation | [`28_foundation_models_for_microscopy.ipynb`](../../BiologyToBioimage/notebooks/28_foundation_models_for_microscopy.ipynb) | No |
 | 8 | [`MedicalImageClassification`](MedicalImageClassification/) | Grayscale 2D medical image classification with MONAI on MedNIST | `medical_image_classification_mednist.ipynb` | Yes (training) |
 | 9 | [`MedicalImageSegmentation`](MedicalImageSegmentation/) | Grayscale 2D medical image segmentation with MONAI U-Net on synthetic shapes | `Simple segmentation.ipynb` | No |
 | 10 | [`AcademicApproach`](AcademicApproach/) | Rigorous, reproducible evaluation, dataset splitting, and baseline habits | `academic_approach_medical_imaging_ml.ipynb` | No |
@@ -131,6 +131,8 @@ This module covers the architectures and fusion strategies used when combining v
 ---
 
 ### Module 07 — Promptable Biomedical Lesion Segmentation (MedSAM-inspired)
+
+> **Moved:** promptable segmentation (the SAM idea) is now covered in BiologyToBioimage notebook [28](../../BiologyToBioimage/notebooks/28_foundation_models_for_microscopy.ipynb). The summary below describes the topic.
 
 This module introduces promptable foundation models for medical image segmentation (like SAM and MedSAM). Unlike traditional automatic segmentation (e.g., U-Net), promptable models accept user prompts (such as bounding boxes or point coordinates) to select and segment a specific lesion. You will learn to represent points as Gaussian peak channels and boxes as binary channels, build a lightweight prompt-conditioned segmentation network, and train it on synthetic lesion images. You will also perform ablation studies and stress-test the model against noisy or imperfect prompts.
 

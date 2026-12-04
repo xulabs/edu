@@ -17,9 +17,9 @@ A four-phase, hands-on curriculum that takes you from first principles in signal
 | Background | Where to start |
 |------------|----------------|
 | Python user curious about medical AI | Phase 01 → Phase 02 → Phase 03 |
-| Biologist wanting to understand cryoEM computation | BiologyToBioimage (Module 04, Fourier analysis) → Phase 04 |
+| Biologist wanting to understand cryoEM computation | BiologyToBioimage (notebook 12, the frequency domain) → Phase 04 |
 | ML practitioner new to medical imaging | Phase 02 → Phase 03 |
-| Structural biology researcher / cryo-ET newcomer | Phase 04 (after BiologyToBioimage Module 04, Fourier analysis) |
+| Structural biology researcher / cryo-ET newcomer | Phase 04 (after BiologyToBioimage notebook 12, the frequency domain) |
 
 ---
 
@@ -79,7 +79,7 @@ Phase 05 — Robotic Lab Automation & VLA Models
 ### Phase 01 — Computational Signal Base
 **Level: Beginner** · No prior PyTorch or image-processing experience required.
 
-The foundation everything else rests on. You will leave Phase 01 fluent in PyTorch tensors, comfortable loading DICOM and TIFF medical images, able to detect classical corners and feature descriptors, and able to apply 2-D spatial transformations and homographies to align image pairs. (Frequency-domain filtering and hand-crafted geometric classification — formerly covered here — are now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Modules 04 and 07.)
+The foundation everything else rests on. You will leave Phase 01 fluent in PyTorch tensors, comfortable loading DICOM and TIFF medical images, able to detect classical corners and feature descriptors, and able to apply 2-D spatial transformations and homographies to align image pairs. (Frequency-domain filtering and hand-crafted geometric classification — formerly covered here — are now taught in [BiologyToBioimage](BiologyToBioimage/README.md) notebooks 11–12 and 14–15.)
 
 ➜ [`foundation/ComputationalSignalBase`](foundation/ComputationalSignalBase/)
 
@@ -88,7 +88,7 @@ The foundation everything else rests on. You will leave Phase 01 fluent in PyTor
 ### Phase 02 — Spatial Perception & Analysis
 **Level: Intermediate** · Requires Phase 01 or equivalent PyTorch familiarity.
 
-Phase 02 is about understanding *where things are* and *what shape they have*. You will train a YOLOv5 object detector on a custom dataset and track cells across time-lapse volumes with the linear assignment problem, align image pairs using both classical iterative optimisation (SimpleITK) and a conditional GAN (Pix2Pix), estimate depth from stereo pairs, and denoise bioimages with self-supervised networks. (Dimensionality reduction with PCA and classical-to-deep segmentation — formerly covered here — are now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Modules 09, 10 and 11.)
+Phase 02 is about understanding *where things are* and *what shape they have*. You will train a YOLOv5 object detector on a custom dataset and track cells across time-lapse volumes with the linear assignment problem, align image pairs using both classical iterative optimisation (SimpleITK) and a conditional GAN (Pix2Pix), estimate depth from stereo pairs, and denoise bioimages with self-supervised networks. (Dimensionality reduction with PCA and classical-to-deep segmentation — formerly covered here — are now taught in [BiologyToBioimage](BiologyToBioimage/README.md) notebooks 17–19.)
 
 ➜ [`foundation/SpatialPerceptionAnalysis`](foundation/SpatialPerceptionAnalysis/)
 
@@ -97,14 +97,14 @@ Phase 02 is about understanding *where things are* and *what shape they have*. Y
 ### Phase 03 — Advanced Medical AI
 **Level: Advanced** · Requires Phases 01 and 02.
 
-The phase where individual building blocks converge into complete clinical-grade systems. You will classify 2D medical images on MedNIST with MONAI, segment 2D medical shapes with U-Net, train a 3-D U-Net on the Medical Segmentation Decathlon spleen benchmark, work through the full spectrum of multimodal registration from classical SimpleITK to deep VoxelMorph-style networks, synthesise missing imaging modalities using Schrödinger Bridge Conditional Flow Matching, and probe state-of-the-art foundation models (BiomedCLIP, BLIP-2, LLaVA-1.5) with real medical images. (Promptable, prompt-guided lesion segmentation — formerly covered here — is now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Module 20.)
+The phase where individual building blocks converge into complete clinical-grade systems. You will classify 2D medical images on MedNIST with MONAI, segment 2D medical shapes with U-Net, train a 3-D U-Net on the Medical Segmentation Decathlon spleen benchmark, work through the full spectrum of multimodal registration from classical SimpleITK to deep VoxelMorph-style networks, synthesise missing imaging modalities using Schrödinger Bridge Conditional Flow Matching, and probe state-of-the-art foundation models (BiomedCLIP, BLIP-2, LLaVA-1.5) with real medical images. (Promptable, prompt-guided lesion segmentation — formerly covered here — is now taught in [BiologyToBioimage](BiologyToBioimage/README.md) notebook 28.)
 
 ➜ [`foundation/AdvancedMedicalAI`](foundation/AdvancedMedicalAI/)
 
 ---
 
 ### Phase 04 — CryoEM & Structural Biology
-**Level: Specialist** · Requires NumPy/SciPy fluency and familiarity with Fourier analysis (now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Module 04), plus Phase 01 Module 01 (PyTorch tensors).
+**Level: Specialist** · Requires NumPy/SciPy fluency and familiarity with Fourier analysis (taught in [BiologyToBioimage](BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb) notebook 12), plus Phase 01 Module 01 (PyTorch tensors).
 
 An end-to-end computational treatment of cryo-electron microscopy. Module 01 builds the 2-D signal-processing intuition (CTF simulation, denoising, particle picking, class averaging, FRC resolution). Module 02 extends everything to 3-D: the Fourier Slice Theorem, trilinear back-projection, and expectation-maximisation pose estimation. Module 03 covers fiducial-less patch-tracking tilt-series alignment. Module 04 is a full hands-on practical using IMOD/Etomo on a real published tilt series from EMPIAR. Module 05 covers 3-D sub-tomogram averaging (STA) and particle picking for cryo-ET. Module 06 covers few-shot 3D particle detection using weak labels and Volume Infill. Module 07 covers prompt-based interactive 3-D tomogram segmentation (SAM & CryoSAM propagation). Module 08 covers tomographic reconstruction and missing-wedge effects (WBP vs SIRT). Module 09 covers beam-induced motion correction (patch-based and whole-frame drift tracking).
 
@@ -219,7 +219,7 @@ Phase 01 (all) → Phase 02 (M02) → Phase 03 (M01, M02, M04)
 Phase 01 (M01) → Phase 02 (M02) → Phase 03 (M03)
 
 **"I'm joining a cryoEM lab"**
-Phase 01 (M01) + BiologyToBioimage (Module 04, Fourier analysis) → Phase 04 (all, in order)
+Phase 01 (M01) + BiologyToBioimage (notebook 12, the frequency domain) → Phase 04 (all, in order)
 
 **"I want the full curriculum"**
 Phase 01 → Phase 02 → Phase 03 → Phase 04
