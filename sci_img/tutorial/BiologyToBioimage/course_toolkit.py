@@ -501,15 +501,31 @@ def slic_superpixels(image: np.ndarray, n_segments: int = 100) -> np.ndarray:
 
 def toy_normalized_cut(affinity: np.ndarray) -> np.ndarray:
     """Split a small weighted graph (``affinity``, n x n, symmetric, non-negative) into two
-    groups by the normalized-cut spectral relaxation: the Fiedler vector (second-smallest
-    eigenvector) of the normalized graph Laplacian. Returns a length-n array of 0/1 group labels."""
+    groups by the normalized-cut spectral relaxation (Shi & Malik): take the Fiedler vector
+    (second-smallest eigenvector) of the normalized graph Laplacian, rescale it by D^-1/2, then
+    try every split point along it and keep the split with the smallest Ncut. Returns a length-n
+    array of 0/1 group labels (node 0 is always labelled 0)."""
     d = affinity.sum(axis=1)
     d_inv_sqrt = np.diag(1.0 / np.sqrt(np.clip(d, 1e-9, None)))
     laplacian = np.diag(d) - affinity
     normalized = d_inv_sqrt @ laplacian @ d_inv_sqrt
     eigvals, eigvecs = np.linalg.eigh(normalized)
-    fiedler = eigvecs[:, 1]  # eigvals[0] ~ 0 is the trivial constant eigenvector
-    return (fiedler > np.median(fiedler)).astype(int)
+    # eigvals[0] ~ 0 is the trivial constant eigenvector; rescaling the next one by D^-1/2 gives
+    # the Ncut relaxation's solution y
+    y = d_inv_sqrt @ eigvecs[:, 1]
+    if y[0] > 0:  # an eigenvector's sign is arbitrary; fix it so the result is reproducible
+        y = -y
+    order = np.argsort(y)
+    best_cost, best = np.inf, None
+    for k in range(1, len(y)):  # split the sorted nodes into order[:k] and order[k:]
+        labels = np.zeros(len(y), dtype=int)
+        labels[order[k:]] = 1
+        in_b = labels == 1
+        cut = affinity[~in_b][:, in_b].sum()
+        cost = cut / max(d[~in_b].sum(), 1e-9) + cut / max(d[in_b].sum(), 1e-9)
+        if cost < best_cost - 1e-12:  # ties keep the first split found
+            best_cost, best = cost, labels
+    return best if best[0] == 0 else 1 - best
 
 
 def chan_vese_step(image: np.ndarray, phi: np.ndarray, mu: float = 0.2, dt: float = 0.5):
