@@ -33,6 +33,7 @@ Case Study (Module 05 — clinical diagnostic assistant)
 | 8 | [`MedicalImageClassification`](MedicalImageClassification/) | Grayscale 2D medical image classification with MONAI on MedNIST | `medical_image_classification_mednist.ipynb` | Yes (training) |
 | 9 | [`MedicalImageSegmentation`](MedicalImageSegmentation/) | Grayscale 2D medical image segmentation with MONAI U-Net on synthetic shapes | `Simple segmentation.ipynb` | No |
 | 10 | [`AcademicApproach`](AcademicApproach/) | Rigorous, reproducible evaluation, dataset splitting, and baseline habits | `academic_approach_medical_imaging_ml.ipynb` | No |
+| 11 | [`HistopathologyML`](HistopathologyML/) | A 19-notebook course in 8 concept folders: pathology and tissue biology, digital slides, stain physics (Macenko), patch classification, site shift, multiple-instance learning, foundation models (UNI, Virchow 2), capstone | `00_pathology_basics/…` → `07_capstone/…` (see its `COURSE_MAP.md`) | No (CPU ≈ 40 min for the whole course, T4 optional) |
 
 ---
 
@@ -162,6 +163,29 @@ You will learn to formulate falsifiable research questions, prevent data leakage
 
 **Key skills:** Patient-level split logic (`GroupShuffleSplit`), data leakage detection, baseline comparisons, classification reports, reproducibility protocols.
 
+
+### Module 11 — Machine Learning for Histopathology
+
+A **tutorial-first course of 19 short, self-contained notebooks in 8 concept folders** (in the style of the DiffCAM course of this phase), going from what a pathologist does to pathology foundation models. No prior biology is assumed: Stage 00 teaches how tissue becomes a stained glass slide, the four tissue types and the layers of the colon wall, what cancer is at the cellular level, what haematoxylin and eosin show and how a pathologist reads a slide. Histopathology then breaks the usual medical-imaging recipe in three ways, and the course is built around them:
+
+1. A whole-slide image is gigapixels, so analysis works on **patches** (Stage 01: pyramids, tissue masks, tiling on a toy slide).
+2. The colour of an H&E slide is a property of the lab, so models must be made robust to **stain** (Stage 02: Beer–Lambert, **Macenko deconvolution** checked against planted stain vectors, normalisation and augmentation. Stage 04: a four-arm controlled **site-shift** experiment and the site-signature test of Howard *et al.* 2021).
+3. The label is written for the **slide**, so slide-level prediction is **multiple-instance learning** (Stage 05: mean/max/attention pooling with a hidden-truth localisation check).
+
+Stage 03 builds the patch classifiers (a twelve-feature baseline and a small CNN) and reads their confusion matrices with the biology. Stage 06 loads **UNI, UNI2-h or Virchow 2** through `timm` (gated, with a public DINO ViT-S fallback that keeps the code path identical), probes their embeddings on both hospitals, tests them for site signatures and runs attention-MIL on them. The capstone writes an external-validation report with bootstrap intervals and a limitations section.
+
+All notebooks use real H&E patches from two clinical centres (colorectal cancer, nine tissue classes — NCT-CRC-HE-100K and CRC-VAL-HE-7K via PathMNIST) with a synthetic fallback, and every notebook carries its own copy of the functions it uses, so any one of them can be uploaded to Colab alone. CNN weights and embeddings are cached in the module folder and reused across notebooks.
+
+**Key skills:** tissue biology for machine learners, optical density, Macenko stain estimation, stain normalisation and augmentation, macro-F1 and per-class recall, label-shift vs covariate-shift decomposition, site-signature testing, patch embeddings, attention-based multiple-instance learning with instance-level validation, frozen foundation encoders with linear and k-NN probes, external-validation reporting.
+
+**Target performance (CPU settings, 30 k training patches, 4 epochs):**
+
+1. CNN accuracy ≈ 0.93 on the training centre and ≈ 0.82 at the other centre.
+2. Test-only normalisation shown to be harmful (≈ 0.57 at the other centre).
+3. Train-and-test normalisation ≈ 0.81 and stain augmentation ≈ 0.85 at the other centre.
+4. Attention-MIL bag-level AUROC ≈ 0.99 on other-centre bags, with median instance-level localisation AUROC ≈ 0.89.
+5. A frozen public ViT stand-in probes at ≈ 0.88 on the other centre. The UNI / Virchow 2 rows depend on Hub access.
+
 ---
 
 ## Learning Goals
@@ -249,9 +273,11 @@ MultimodalDeepLearning    ←→    PromptableSegmentation
                                  ClinicalDiagnosticAssistant
                                               ↓
                                        AcademicApproach
+                                              ↓
+                                       HistopathologyML
 ```
 
-Module 08 serves as a 2D beginner-friendly introduction to MONAI and PyTorch training loops, setting the stage. Module 09 introduces 2D image segmentation on synthetic datasets as a transition before moving to the more complex 3D segmentation task in Module 01. Modules 03 and 04 are largely independent of each other. Once you have finished 01 and 02, they can be taken in either order. Similarly, Modules 06 and 07 cover multi-modal fusion and promptable foundation concepts, which prepare you for the sequence representation logic in Module 05. Finally, Module 10 covers the academic habits and methodology rules for training and validating medical imaging models.
+Module 08 serves as a 2D beginner-friendly introduction to MONAI and PyTorch training loops, setting the stage. Module 09 introduces 2D image segmentation on synthetic datasets as a transition before moving to the more complex 3D segmentation task in Module 01. Modules 03 and 04 are largely independent of each other. Once you have finished 01 and 02, they can be taken in either order. Similarly, Modules 06 and 07 cover multi-modal fusion and promptable foundation concepts, which prepare you for the sequence representation logic in Module 05. Module 10 covers the academic habits and methodology rules for training and validating medical imaging models. Module 11 applies them to a new modality — histopathology — and can be taken any time after Module 08: it needs only a PyTorch training loop and uses no MONAI.
 
 ---
 
