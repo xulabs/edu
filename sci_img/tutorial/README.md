@@ -47,7 +47,8 @@ Phase 03 — Advanced Medical AI
   ├─ 06 Multimodal Deep Learning (Fusion & Contrastive Pretraining)
   ├─ 07 Medical Image Classification with MONAI (MedNIST)
   ├─ 08 Medical Image Segmentation with MONAI & U-Net
-  └─ 09 Academic Approach to Machine Learning for Medical Imaging
+  ├─ 09 Academic Approach to Machine Learning for Medical Imaging
+  └─ 10 Machine Learning for Histopathology — a 19-notebook course (Tissue Biology → Stain Physics → Site Shift → MIL → Foundation Models)
 
 Phase 04 — CryoEM & Structural Biology
   ├─ 01 Low-SNR Noise Processing & Particle Picking
@@ -97,7 +98,7 @@ Phase 02 is about understanding *where things are* and *what shape they have*. Y
 ### Phase 03 — Advanced Medical AI
 **Level: Advanced** · Requires Phases 01 and 02.
 
-The phase where individual building blocks converge into complete clinical-grade systems. You will classify 2D medical images on MedNIST with MONAI, segment 2D medical shapes with U-Net, train a 3-D U-Net on the Medical Segmentation Decathlon spleen benchmark, work through the full spectrum of multimodal registration from classical SimpleITK to deep VoxelMorph-style networks, synthesise missing imaging modalities using Schrödinger Bridge Conditional Flow Matching, and probe state-of-the-art foundation models (BiomedCLIP, BLIP-2, LLaVA-1.5) with real medical images. (Promptable, prompt-guided lesion segmentation — formerly covered here — is now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Module 20.)
+The phase where individual building blocks converge into complete clinical-grade systems. You will classify 2D medical images on MedNIST with MONAI, segment 2D medical shapes with U-Net, train a 3-D U-Net on the Medical Segmentation Decathlon spleen benchmark, work through the full spectrum of multimodal registration from classical SimpleITK to deep VoxelMorph-style networks, synthesise missing imaging modalities using Schrödinger Bridge Conditional Flow Matching, and probe state-of-the-art foundation models (BiomedCLIP, BLIP-2, LLaVA-1.5) with real medical images. A histopathology module adds the modality where the recipe changes: gigapixel slides analysed as patches, H&E stain physics and deconvolution, a two-hospital site-shift experiment, and attention-based multiple-instance learning from slide-level labels. (Promptable, prompt-guided lesion segmentation — formerly covered here — is now taught in [BiologyToBioimage](BiologyToBioimage/README.md) Module 20.)
 
 ➜ [`foundation/AdvancedMedicalAI`](foundation/AdvancedMedicalAI/)
 
@@ -195,7 +196,8 @@ tutorial/
 │   ├── MultimodalDeepLearning/
 │   ├── MedicalImageClassification/
 │   ├── MedicalImageSegmentation/
-│   └── AcademicApproach/
+│   ├── AcademicApproach/
+│   └── HistopathologyML/          # 8 concept folders, 19 notebooks, COURSE_MAP.md
 └── RoboticLabAutomation/
     ├── README.md
     ├── AutoBioBenchmark/
@@ -213,7 +215,7 @@ tutorial/
 ## Suggested Learning Paths
 
 **"I want to work in medical imaging AI"**
-Phase 01 (all) → Phase 02 (M02) → Phase 03 (M01, M02, M04)
+Phase 01 (all) → Phase 02 (M02) → Phase 03 (M01, M02, M04, M11)
 
 **"I want to understand generative models for medical data"**
 Phase 01 (M01) → Phase 02 (M02) → Phase 03 (M03)
