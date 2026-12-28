@@ -29,11 +29,10 @@ Start here:
 | Order | Tutorial                         | What to learn                                                         |
 | ----: | -------------------------------- | --------------------------------------------------------------------- |
 |     1 | `basic_operations.ipynb`         | Images as arrays, pixels, channels, cropping, resizing, visualization |
-|     2 | `image_filtering.ipynb`          | Smoothing, denoising, local filters                                   |
-|     3 | `image_filtering_notebook.ipynb` | Extra review/practice on filtering                                    |
-|     4 | `conv_edge_detection.ipynb`      | Convolution, kernels, gradients, edge detection                       |
+|     2 | `11_filtering_and_histograms.ipynb` | Convolution, kernels, smoothing and noise suppression, local filters, intensity transforms |
+|     3 | `14_edges_lines_and_curves.ipynb`   | Gradients, edge detection (Canny), line and curve detection (Hough)  |
 
-These notebooks are listed in the `sci_img/tutorial` folder along with the later image-analysis tutorials. ([GitHub][3])
+`basic_operations.ipynb` is in `sci_img/tutorial/foundation/ComputationalSignalBase/PyTorchTensorBasic/`. The filtering and edge-detection material now lives in the **BiologyToBioimage** course (`sci_img/tutorial/BiologyToBioimage/notebooks/`), modules 11 and 14. ([GitHub][3])
 
 **Goal after Phase 1:**
 You should be able to explain what an image filter does, why convolution is useful, and why edge detection is sensitive to noise.
@@ -46,11 +45,10 @@ Then study:
 
 | Order | Tutorial                                    | What to learn                                                    |
 | ----: | ------------------------------------------- | ---------------------------------------------------------------- |
-|     5 | `corner_detection_tutorial.ipynb`           | Detecting key points and local image structure                   |
-|     6 | `line_curve_detection.ipynb`                | Detecting geometric structures such as lines and curves          |
-|     7 | `image_pyramids_and_frequency_domain.ipynb` | Multi-scale analysis, image pyramids, frequency-domain intuition |
+|     4 | `corner_detection_tutorial.ipynb`           | Detecting key points and local image structure                   |
+|     5 | `12_frequency_domain_and_scale.ipynb`       | Multi-scale analysis, image pyramids, frequency-domain intuition |
 
-These are also part of the `sci_img/tutorial` notebook set. ([GitHub][3])
+`corner_detection_tutorial.ipynb` is in `sci_img/tutorial/foundation/ComputationalSignalBase/CornerDetection/`. Lines and curves are covered by module 14 above, and the frequency-domain notebook is module 12 of **BiologyToBioimage**. ([GitHub][3])
 
 **Goal after Phase 2:**
 You should understand how to move from raw pixels to higher-level structures: edges, corners, lines, curves, scales, and frequencies.
@@ -63,9 +61,9 @@ Next:
 
 | Order | Tutorial                              | What to learn                             |
 | ----: | ------------------------------------- | ----------------------------------------- |
-|     8 | `image_translation.ipynb`             | Simple image shifts and alignment         |
-|     9 | `image_registration.ipynb`            | General image registration                |
-|    10 | `multimodal_image_registration.ipynb` | Aligning images from different modalities |
+|     6 | `image_translation.ipynb`             | Simple image shifts and alignment         |
+|     7 | `image_registration.ipynb`            | General image registration                |
+|     8 | `multimodal_image_registration.ipynb` | Aligning images from different modalities |
 
 These registration-related notebooks are listed in the scientific image tutorial folder. ([GitHub][3])
 
@@ -80,12 +78,12 @@ Then move to the core bioimage-analysis tasks:
 
 | Order | Tutorial                          | What to learn                                    |
 | ----: | --------------------------------- | ------------------------------------------------ |
-|    11 | `segmentation_geo_modified.ipynb` | Classical/geometric segmentation                 |
-|    12 | `segmentation_deep.ipynb`         | Deep-learning segmentation                       |
-|    13 | `object_detection.ipynb`          | Locating objects instead of labeling every pixel |
-|    14 | `lap_laptrack.ipynb`              | Tracking objects across frames                   |
+|     9 | `18_segmentation_classical.ipynb` | Classical/geometric segmentation                 |
+|    10 | `19_segmentation_deep.ipynb`      | Deep-learning segmentation                       |
+|    11 | `object_detection.ipynb`          | Locating objects instead of labeling every pixel |
+|    12 | `lap_laptrack.ipynb`              | Tracking objects across frames                   |
 
-These notebooks are all listed under `sci_img/tutorial`. ([GitHub][3])
+The two segmentation notebooks are modules 18 and 19 of **BiologyToBioimage** (`sci_img/tutorial/BiologyToBioimage/notebooks/`). The detection and tracking notebooks are in `sci_img/tutorial/foundation/SpatialPerceptionAnalysis/ObjectDetectTracking/`. ([GitHub][3])
 
 **Goal after Phase 4:**
 You should be able to design a simple bioimage pipeline:
@@ -100,11 +98,11 @@ Now study the ML-focused notebooks:
 
 | Order | Tutorial                                   | What to learn                               |
 | ----: | ------------------------------------------ | ------------------------------------------- |
-|    15 | `introduction_to_pytorch.ipynb`            | Tensors, models, training loops, GPU basics |
-|    16 | `dimension_reduction_reconstruction.ipynb` | Latent spaces, compression, reconstruction  |
-|    17 | `geometry_based_classification.ipynb`      | Feature-based classification                |
+|    13 | `introduction_to_pytorch.ipynb`            | Tensors, models, training loops, GPU basics |
+|    14 | `17_dimensionality_reduction_and_reconstruction.ipynb` | Latent spaces, compression, reconstruction  |
+|    15 | `15_classical_feature_based_classification.ipynb` | Feature-based classification                |
 
-The `sci_img/tutorial` folder includes these PyTorch, dimension-reduction, reconstruction, and classification notebooks. ([GitHub][3])
+`introduction_to_pytorch.ipynb` is in `sci_img/tutorial/foundation/ComputationalSignalBase/PyTorchTensorBasic/`. The dimension-reduction and feature-based classification notebooks are modules 17 and 15 of **BiologyToBioimage** (`sci_img/tutorial/BiologyToBioimage/notebooks/`). ([GitHub][3])
 
 **Goal after Phase 5:**
 You should be able to distinguish these tasks:
@@ -123,12 +121,12 @@ Then do the more applied notebooks:
 
 | Order | Tutorial                                        | What to learn                                 |
 | ----: | ----------------------------------------------- | --------------------------------------------- |
-|    18 | `AI-Driven Clinical Diagnostic Assistant.ipynb` | Medical/clinical AI workflow                  |
-|    19 | `SB_CFM_Medical_Synthesis.ipynb`                | Medical image synthesis / generative modeling |
-|    20 | `diffusion models.ipynb`                        | Beginner diffusion models for medical imaging |
-|    21 | `academic_approach_medical_imaging_ml.ipynb`    | Rigorous dataset splitting, baseline comparisons, and avoiding data leakage |
+|    16 | `ai_driven_clinical_diagnostic_assistant.ipynb` | Medical/clinical AI workflow                  |
+|    17 | `sb_cfm_medical_synthesis.ipynb`                | Medical image synthesis / generative modeling |
+|    18 | `diffusion models.ipynb`                        | Beginner diffusion models for medical imaging |
+|    19 | `academic_approach_medical_imaging_ml.ipynb`    | Rigorous dataset splitting, baseline comparisons, and avoiding data leakage |
 
-These notebooks are in the `sci_img/tutorial` folder. ([GitHub][3]) The repo’s tutorial guide also recommends clear educational/clinical disclaimers for medical tutorials, including that they are for research and education, not clinical diagnosis. ([GitHub][2])
+These notebooks are in `sci_img/tutorial/foundation/AdvancedMedicalAI/`. ([GitHub][3]) The repo’s tutorial guide also recommends clear educational/clinical disclaimers for medical tutorials, including that they are for research and education, not clinical diagnosis. ([GitHub][2])
 
 **Goal after Phase 6:**
 For each applied notebook, identify:
@@ -148,17 +146,17 @@ Do the cryo-EM section after the image-processing and ML foundations:
 
 | Order | Tutorial                               | What to learn                                                      |
 | ----: | -------------------------------------- | ------------------------------------------------------------------ |
-|    22 | `cryoem_low_snr_tutorial.ipynb`        | Low-SNR cryo-EM data, CTF simulation, and 2-D class averaging      |
-|    23 | `lowdose_em_denoising_tutorial.ipynb`  | Self-supervised denoising (Noise2Void) on low-dose EM images       |
-|    24 | `cryoem_reconstruction_tutorial.ipynb` | 3-D Fourier Slice Theorem, back-projection, and EM pose estimation |
-|    25 | `build_and_diagnose_tomogram.md`       | Hands-on cryo-ET tilt-series alignment and tomogram reconstruction |
-|    26 | `subtomogram_averaging_tutorial.ipynb` | 3-D sub-tomogram averaging and particle picking for cryo-ET        |
-|    27 | `missing_wedge_wbp_sirt_tutorial.ipynb` | Weighted Backprojection vs SIRT reconstruction algorithms and missing wedge effects |
-|    28 | `motion_correction_tutorial.ipynb`     | Beam-induced whole-frame and patch-based motion correction on movie frames |
-|    29 | `local_resolution_tutorial.ipynb`      | Gold-standard FSC and sliding-window local resolution estimation (ResMap/Blocres) |
-|    30 | `CryoDRGN_tutorial.ipynb`              | Continuous conformational heterogeneity reconstruction with coordinate VAEs |
-|    31 | `ctf_estimation_tutorial.ipynb`        | Fitting defocus from real Thon rings and phase-flip CTF correction |
-|    32 | `cryoet_ml_tutorial_PR.ipynb`          | Machine learning for cryo-ET: synthetic 3D subtomograms, missing-wedge masking, and 3D CNN particle classification |
+|    20 | `cryoem_low_snr_tutorial.ipynb`        | Low-SNR cryo-EM data, CTF simulation, and 2-D class averaging      |
+|    21 | `lowdose_em_denoising_tutorial.ipynb`  | Self-supervised denoising (Noise2Void) on low-dose EM images       |
+|    22 | `cryoem_reconstruction_tutorial.ipynb` | 3-D Fourier Slice Theorem, back-projection, and EM pose estimation |
+|    23 | `build_and_diagnose_tomogram.md`       | Hands-on cryo-ET tilt-series alignment and tomogram reconstruction |
+|    24 | `subtomogram_averaging_tutorial.ipynb` | 3-D sub-tomogram averaging and particle picking for cryo-ET        |
+|    25 | `missing_wedge_wbp_sirt_tutorial.ipynb` | Weighted Backprojection vs SIRT reconstruction algorithms and missing wedge effects |
+|    26 | `motion_correction_tutorial.ipynb`     | Beam-induced whole-frame and patch-based motion correction on movie frames |
+|    27 | `local_resolution_tutorial.ipynb`      | Gold-standard FSC and sliding-window local resolution estimation (ResMap/Blocres) |
+|    28 | `CryoDRGN_tutorial.ipynb`              | Continuous conformational heterogeneity reconstruction with coordinate VAEs |
+|    29 | `ctf_estimation_tutorial.ipynb`        | Fitting defocus from real Thon rings and phase-flip CTF correction |
+|    30 | `cryoet_ml_tutorial_PR.ipynb`          | Machine learning for cryo-ET: synthetic 3D subtomograms, missing-wedge masking, and 3D CNN particle classification |
 
 The `cryoem/tutorial` folder contains these files. ([GitHub][4])
 
@@ -173,14 +171,14 @@ For statistical learning theory, probabilistic parameter estimation, high-dimens
 
 | Order | Tutorial                                            | What to learn                                                                                         |
 | ----: | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-|    33 | `fundamentals of Learning & Uncertainty.ipynb`      | Supervised vs. unsupervised paradigms, probabilistic modeling, MLE vs. MAP parameter estimation       |
-|    34 | `Linear regression methods.ipynb`                   | OLS, Ridge ($L_2$), and Lasso ($L_1$) regression methods and regularization paths                     |
-|    35 | `Ridge_and_Lasso_for_High_Dimensional_Genomics.ipynb` | Regularization, cross-validation, and coordinate descent when $p \gg n$ in genomic applications      |
-|    36 | `ridge_lasso_genomic_prediction_tutorial.ipynb`     | From-scratch genotype-to-phenotype prediction on CIMMYT wheat markers using Ridge and Lasso regression |
-|    37 | `8. ML classification KNN & NB.ipynb`               | Instance-based $k$-NN, generative Gaussian Naive Bayes, and decision boundary geometry                |
-|    38 | `naive_bayes_vs_logreg_tutorial.ipynb`              | Generative vs. discriminative classification from scratch, calibration curves, and feature collinearity |
-|    39 | `random_forest_driver_mutation_tutorial.ipynb`      | CART decision trees, Random Forest bagging and feature decorrelation from scratch, and TCGA driver mutation classification |
-|    40 | `Conformal_Prediction_for_Trustworthy_Biomedical_Models.ipynb` | Distribution-free split conformal prediction, adaptive intervals, multiclass prediction sets, and clinical distribution shift |
+|    31 | `fundamentals of Learning & Uncertainty.ipynb`      | Supervised vs. unsupervised paradigms, probabilistic modeling, MLE vs. MAP parameter estimation       |
+|    32 | `Linear regression methods.ipynb`                   | OLS, Ridge ($L_2$), and Lasso ($L_1$) regression methods and regularization paths                     |
+|    33 | `Ridge_and_Lasso_for_High_Dimensional_Genomics.ipynb` | Regularization, cross-validation, and coordinate descent when $p \gg n$ in genomic applications      |
+|    34 | `ridge_lasso_genomic_prediction_tutorial.ipynb`     | From-scratch genotype-to-phenotype prediction on CIMMYT wheat markers using Ridge and Lasso regression |
+|    35 | `8. ML classification KNN & NB.ipynb`               | Instance-based $k$-NN, generative Gaussian Naive Bayes, and decision boundary geometry                |
+|    36 | `naive_bayes_vs_logreg_tutorial.ipynb`              | Generative vs. discriminative classification from scratch, calibration curves, and feature collinearity |
+|    37 | `random_forest_driver_mutation_tutorial.ipynb`      | CART decision trees, Random Forest bagging and feature decorrelation from scratch, and TCGA driver mutation classification |
+|    38 | `Conformal_Prediction_for_Trustworthy_Biomedical_Models.ipynb` | Distribution-free split conformal prediction, adaptive intervals, multiclass prediction sets, and clinical distribution shift |
 
 These tutorials are in the `ml/tutorial` folder. ([GitHub][5])
 
@@ -195,12 +193,12 @@ You should understand why ordinary least squares fails in high dimensions ($p \g
 
 | Week | Focus                           | Tutorials                                                                                        |
 | ---: | ------------------------------- | ------------------------------------------------------------------------------------------------ |
-|    1 | Image basics                    | `basic_operations`, `image_filtering`, `image_filtering_notebook`, `conv_edge_detection`         |
-|    2 | Features and frequency          | `corner_detection_tutorial`, `line_curve_detection`, `image_pyramids_and_frequency_domain`       |
+|    1 | Image basics                    | `basic_operations`, `11_filtering_and_histograms`, `14_edges_lines_and_curves`                      |
+|    2 | Features and frequency          | `corner_detection_tutorial`, `12_frequency_domain_and_scale`                                      |
 |    3 | Registration                    | `image_translation`, `image_registration`, `multimodal_image_registration`                       |
-|    4 | Segmentation/detection/tracking | `segmentation_geo_modified`, `segmentation_deep`, `object_detection`, `lap_laptrack`             |
-|    5 | ML for images                   | `introduction_to_pytorch`, `dimension_reduction_reconstruction`, `geometry_based_classification` |
-|    6 | Medical AI                      | `AI-Driven Clinical Diagnostic Assistant`, `SB_CFM_Medical_Synthesis`, `diffusion models`, `academic_approach_medical_imaging_ml` |
+|    4 | Segmentation/detection/tracking | `18_segmentation_classical`, `19_segmentation_deep`, `object_detection`, `lap_laptrack`             |
+|    5 | ML for images                   | `introduction_to_pytorch`, `17_dimensionality_reduction_and_reconstruction`, `15_classical_feature_based_classification` |
+|    6 | Medical AI                      | `ai_driven_clinical_diagnostic_assistant`, `sb_cfm_medical_synthesis`, `diffusion models`, `academic_approach_medical_imaging_ml` |
 |    7 | Cryo-EM                         | `cryoem_low_snr_tutorial`, `lowdose_em_denoising_tutorial`, `cryoem_reconstruction_tutorial`, `build_and_diagnose_tomogram`, `subtomogram_averaging_tutorial`, `missing_wedge_wbp_sirt_tutorial`, `motion_correction_tutorial`, `local_resolution_tutorial`, `CryoDRGN_tutorial`, `ctf_estimation_tutorial`, `cryoet_ml_tutorial_PR` |
 
 ---
@@ -242,7 +240,7 @@ How this applies to scientific/biomedical imaging:
 Example:
 
 ```text
-Tutorial: conv_edge_detection.ipynb
+Tutorial: 14_edges_lines_and_curves.ipynb
 Main task: detect edges in an image
 Input: grayscale or color image
 Output: edge map / gradient response
