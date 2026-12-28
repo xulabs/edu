@@ -1,0 +1,154 @@
+[
+  {
+    "section": "00_pathology_basics",
+    "slug": "01_what_is_pathology",
+    "title": "What pathology is, and how tissue becomes pixels",
+    "question": "What happens to a piece of the body before a computer ever sees it?",
+    "checkpoint": "Describe the six steps from biopsy to whole-slide image and name one way each step changes the pixels.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "00_pathology_basics",
+    "slug": "02_tissue_biology_and_cancer",
+    "title": "The biology of a tissue, and what cancer is",
+    "question": "What is actually on the slide, and why does a tumour look the way it does?",
+    "checkpoint": "Name the four basic tissue types, place the nine dataset classes among them, and explain in two sentences what turns an adenoma into an invasive carcinoma.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "00_pathology_basics",
+    "slug": "03_reading_an_he_patch",
+    "title": "Reading an H&E image like a pathologist",
+    "question": "What does a pathologist look for, and which of it survives in a 28-pixel patch?",
+    "checkpoint": "List the two levels at which a pathologist reads a slide, give two features of each, and state which of the nine classes are separable by colour alone and which need arrangement.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "01_digital_slides",
+    "slug": "01_whole_slide_images_and_patches",
+    "title": "Whole-slide images, pyramids, tissue masks and tiles",
+    "question": "Why does every pipeline cut the slide into patches, and how is that done?",
+    "checkpoint": "Compute the size of a 40x whole-slide image of a 2 x 1.5 cm section in pixels and bytes, and explain the three steps that turn it into a few thousand tiles.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "01_digital_slides",
+    "slug": "02_two_hospitals_one_dataset",
+    "title": "Two hospitals, one dataset: splits, labels and the first look at site shift",
+    "question": "What is a fair split of a pathology dataset, and what differs between two hospitals before any model is trained?",
+    "checkpoint": "Explain why a split must be by patient rather than by patch, and name two things that differ between the two centres in this dataset without any model being involved.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "02_stain_physics",
+    "slug": "01_beer_lambert_and_optical_density",
+    "title": "Beer–Lambert: why we take the logarithm of a pixel",
+    "question": "How does the amount of dye in a slice of tissue become a pixel value, and how do we undo it?",
+    "checkpoint": "Write the Beer–Lambert law, define optical density, and explain why the OD of an H&E pixel lies on a plane spanned by two vectors.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "02_stain_physics",
+    "slug": "02_macenko_stain_deconvolution",
+    "title": "Macenko stain deconvolution from scratch, checked against a planted truth",
+    "question": "Can the two stain vectors be recovered from an image alone, and how do two hospitals differ in them?",
+    "checkpoint": "List the four steps of the Macenko method and describe the ground-truth check that shows the implementation is correct.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "02_stain_physics",
+    "slug": "03_stain_normalisation_and_augmentation",
+    "title": "Stain normalisation and stain augmentation",
+    "question": "Given the stain matrices of two hospitals, how do we make their images comparable, or make a model stop caring?",
+    "checkpoint": "Explain in one sentence each what stain normalisation and stain augmentation do to a pixel, and why the normalisation control (A re-rendered as A) is not the identity.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "03_patch_classification",
+    "slug": "01_handcrafted_features_and_logistic_regression",
+    "title": "A baseline you can explain: twelve features and logistic regression",
+    "question": "How well can nine tissue classes be told apart from a dozen numbers per patch, and what do the failures look like?",
+    "checkpoint": "Define macro-F1, explain why it is reported next to accuracy for this data, and name the two class pairs a colour-and-texture baseline cannot separate.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "03_patch_classification",
+    "slug": "02_cnn_patch_classifier",
+    "title": "A small convolutional network that sees arrangement",
+    "question": "What does a CNN learn that twelve features cannot, and how do we train one honestly on a CPU?",
+    "checkpoint": "Describe the PatchCNN in three sentences (stages, embedding, head), explain why geometric augmentation is always correct for histology, and state what the cache file is for.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "03_patch_classification",
+    "slug": "03_reading_the_confusion_matrix",
+    "title": "Reading the confusion matrix with the biology",
+    "question": "Which classes does the CNN confuse, why, and how much of the drop at the other hospital is class mix rather than colour?",
+    "checkpoint": "Explain the difference between covariate shift and label shift using the per-class recall plot, and describe the reweighting that separates the two.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "04_site_shift",
+    "slug": "01_measuring_site_shift",
+    "title": "Measuring site shift: the same model at another hospital",
+    "question": "How much does a patch classifier lose at a hospital it has never seen, and can it tell the hospitals apart?",
+    "checkpoint": "Report the CNN's A->B gap in accuracy and macro-F1, the site-signature AUROC of its embeddings, and say which is the more worrying number and why.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "04_site_shift",
+    "slug": "02_normalisation_vs_augmentation",
+    "title": "Remedies, tested: normalisation versus stain augmentation",
+    "question": "Which colour remedy makes a patch classifier travel best, and which common protocol makes it worse?",
+    "checkpoint": "Explain why normalising only the test set is harmful, and state which of the four arms gave the best other-hospital score at no cost at home in your run.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "05_multiple_instance_learning",
+    "slug": "01_bags_and_pooling",
+    "title": "From patches to slides: bags, and mean versus max pooling",
+    "question": "How can a model learn from a label that belongs to a whole slide when nobody labelled the patches?",
+    "checkpoint": "State the standard MIL assumption, explain why mean pooling dilutes the signal, and describe how the bags in this lesson are built and what is hidden from the model.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "05_multiple_instance_learning",
+    "slug": "02_attention_mil_and_localisation",
+    "title": "Attention-based MIL, and checking that attention finds the tumour",
+    "question": "Can a model trained on slide labels alone point at the patches that carry the evidence, and how would we know?",
+    "checkpoint": "Write the attention-pooling formula, describe the hidden-truth check, and explain why attention weights are an explanation of the decision rather than an instance classifier.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "06_foundation_models",
+    "slug": "01_frozen_encoders_and_probes",
+    "title": "Frozen encoders, linear probes and what a foundation model is",
+    "question": "Why does the field now train only a tiny head on top of a frozen encoder, and how is an encoder's quality measured?",
+    "checkpoint": "Define a linear probe and a k-NN probe, explain what self-supervised pretraining optimises, and name three pathology foundation models with their training-set sizes.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "06_foundation_models",
+    "slug": "02_uni_and_virchow2_embeddings",
+    "title": "UNI and Virchow 2 as frozen encoders",
+    "question": "How are pathology foundation models loaded and run, and how do their embeddings compare with a CNN trained on this very dataset?",
+    "checkpoint": "Describe how to obtain access to UNI or Virchow 2, how a 28-px patch is prepared for a 224-px ViT, how the Virchow 2 tile embedding is formed from the output tokens, and what the public fallback is and is not.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "06_foundation_models",
+    "slug": "03_mil_on_foundation_embeddings",
+    "title": "Slide-level prediction on foundation-model embeddings, and the research frontier",
+    "question": "Does the full modern pipeline (frozen foundation encoder, attention-MIL head) work on our bags, and what changes with real slides?",
+    "checkpoint": "Summarise the modern pipeline in one line, report bag-level AUROC and localisation AUROC on foundation embeddings versus CNN embeddings, and name two open problems of the field.",
+    "minutes": "45–60"
+  },
+  {
+    "section": "07_capstone",
+    "slug": "01_external_validation_report",
+    "title": "Capstone: an external-validation report",
+    "question": "Can you assemble everything the course measured into the report a reviewer would accept, and say what it does not show?",
+    "checkpoint": "Produce the report file, and list three claims it supports and three it cannot support with this data.",
+    "minutes": "45–60"
+  }
+]
