@@ -18,7 +18,7 @@ This folder holds two notebook courses on the computational methods of the field
 | | [From Biology to Research](tutorial/BiologyToResearch/README.md) | [Cryo-EM for Computer Scientists](tutorial/foundation/readme.md) |
 |---|---|---|
 | **Written for** | First-year biology majors, and anyone who wants to read and understand cryo-ET and cryo-EM analysis research | Computer-science and engineering students, and researchers new to structural biology |
-| **Assumes** | High-school algebra and introductory cell biology; no programming, calculus or physics | NumPy, SciPy and Matplotlib fluency; Fourier transforms ([sci_img Phase 01, Module 02](../sci_img/tutorial/foundation/ComputationalSignalBase/FrequencyFiltering/)) |
+| **Assumes** | High-school algebra and introductory cell biology; no programming, calculus or physics | NumPy, SciPy and Matplotlib fluency; Fourier transforms ([BiologyToBioimage, notebook 12](../sci_img/tutorial/BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb)) |
 | **Size** | 35 notebooks (00–34) in seven parts; ≈ 75 h plus a 6–10 h capstone (two semesters) | 13 modules: 17 notebooks and one hands-on practical with IMOD |
 | **Approach** | Each notebook turns one paper's central idea into a small experiment. Biology, Python, statistics and deep learning are taught along the way | Each module builds one step of the processing pipeline from first principles, then applies it to public data |
 | **Data** | Real atomic models from the Protein Data Bank, downloaded at run time; every image and tomogram is simulated | Simulated data and public samples downloaded at run time (EMPIAR, the CZ cryoET Data Portal); the IMOD practical uses EMPIAR-10164 |
@@ -158,7 +158,7 @@ This folder stores no maps, micrographs, tomograms or other datasets; the notebo
 ## Related material in this repository
 
 - [Medical & Biological Imaging AI](../sci_img/tutorial/README.md):
-  - Phase 01, Module 02 (frequency filtering) is the prerequisite for *Cryo-EM for Computer Scientists*.
+  - [BiologyToBioimage](../sci_img/tutorial/BiologyToBioimage/README.md) notebook 12 (the frequency domain) is the prerequisite for *Cryo-EM for Computer Scientists*.
   - Phase 04 of that series is *Cryo-EM for Computer Scientists* itself.
 - [From Biology to Machine Learning](../ml/tutorial/BiologyToML/README.md): the statistics and machine learning behind
   many methods here, taught to biology majors.
