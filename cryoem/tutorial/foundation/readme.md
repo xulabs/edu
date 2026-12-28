@@ -1,6 +1,6 @@
 # Cryo-EM for Computer Scientists
 
-**Level: Specialist** · Phase 01 Module 02 (Fourier transforms) and NumPy/SciPy fluency are required. No prior structural-biology background is assumed — the physics is developed from first principles.
+**Level: Specialist** · BiologyToBioimage notebook 12 (Fourier transforms) and NumPy/SciPy fluency are required. No prior structural-biology background is assumed — the physics is developed from first principles.
 
 CryoEM is computationally demanding because the experiment cannot provide clean data. To prevent radiation damage the electron dose must be kept extremely low — roughly 20–60 electrons per square ångström — which means the raw micrographs have SNR between 0.01 and 0.1. The signal is buried 10–100× beneath noise. Recovering a protein structure from these images requires a tightly coupled chain of signal-processing steps, each of which this phase builds from the ground up. You will simulate the imaging physics yourself, implement the reconstruction mathematics in code, and finally apply the same ideas to a real published dataset using the production software stack.
 
@@ -215,7 +215,7 @@ After finishing this phase you will be able to:
 
 ## Prerequisites
 
-- **Phase 01, Module 02** (Fourier transforms, spatial frequencies, FFT) — used throughout all three modules
+- [**BiologyToBioimage notebook 12**](../../../sci_img/tutorial/BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb) (Fourier transforms, spatial frequencies, FFT) — used throughout all three modules
 - NumPy, SciPy, and Matplotlib fluency
 - **Module 03 only:** IMOD/Etomo installed on a local Linux or macOS machine; approximately 20 GB free disk space; internet access for the EMPIAR dataset download
 

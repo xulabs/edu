@@ -72,8 +72,8 @@ The source article describes **Generative Masking (GM)**, **Supervised Test-Time
 ## Map to the existing Xu Lab repository
 
 Recommended connections into the existing `../../..` curriculum:
-- `ComputationalSignalBase/PyTorchTensorBasic/` and `FrequencyFiltering/`: parallel references for Notebooks 01–03.
-- `SpatialPerceptionAnalysis/DimensionReductionLatentSpace/` and `BioimageDenoising/`: optional prerequisites for Notebooks 05–06 and 10.
+- `ComputationalSignalBase/PyTorchTensorBasic/` and `BiologyToBioimage/notebooks/12_frequency_domain_and_scale.ipynb`: parallel references for Notebooks 01–03.
+- `BiologyToBioimage/notebooks/17_dimensionality_reduction_and_reconstruction.ipynb` and `SpatialPerceptionAnalysis/BioimageDenoising/`: optional prerequisites for Notebooks 05–06 and 10.
 - `AdvancedMedicalAI/MedicalImageClassification/`: optional real-image classification extension.
 - `../../../../../ml`: linear regression and regularization reading for Notebooks 04 and 11.
 

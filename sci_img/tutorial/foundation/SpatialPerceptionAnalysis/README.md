@@ -10,9 +10,9 @@ Phase 01 gave you the vocabulary: tensors, filters, features. Phase 02 is about 
 
 | # | Subfolder | Core topic | Notebooks | GPU needed? |
 |---|-----------|-----------|-----------|-------------|
-| 1 | [`DimensionReductionLatentSpace`](DimensionReductionLatentSpace/) | PCA, latent-space geometry, image reconstruction | `dimension_reduction_reconstruction.ipynb` | No |
+| 1 | *Moved to BiologyToBioimage* | PCA, latent-space geometry, image reconstruction | [`17_dimensionality_reduction_and_reconstruction.ipynb`](../../BiologyToBioimage/notebooks/17_dimensionality_reduction_and_reconstruction.ipynb) | No |
 | 2 | [`ObjectDetectTracking`](ObjectDetectTracking/) | YOLOv5 detection, LAP-based 3-D cell tracking | `object_detection.ipynb`, `lap_laptrack.ipynb` | Yes (training) |
-| 3 | [`ImageSegmentation`](ImageSegmentation/) | Thresholding, GMM, watershed, U-Net | `segmentation_geo_modified.ipynb`, `segmentation_deep.ipynb` | Yes (U-Net) |
+| 3 | *Moved to BiologyToBioimage* | Thresholding, GMM, watershed, U-Net | [`18_segmentation_classical.ipynb`](../../BiologyToBioimage/notebooks/18_segmentation_classical.ipynb), [`19_segmentation_deep.ipynb`](../../BiologyToBioimage/notebooks/19_segmentation_deep.ipynb) | Yes (U-Net) |
 | 4 | [`ImageAlignmentRegister`](ImageAlignmentRegister/) | SimpleITK registration, Pix2Pix GAN translation | `image_registration.ipynb`, `image_translation.ipynb` | Yes (Pix2Pix) |
 | 5 | [`StereoVision`](StereoVision/) | Stereo geometry, DLT triangulation, block matching (SAD/SSD/NCC), rectification | `stereo.ipynb` | No |
 | 6 | [`BioimageDenoising`](BioimageDenoising/) | Self-supervised denoising, Noise2Void, Noise2Self, classical baselines | `self_supervised_bioimage_denoising.ipynb` | Yes |
@@ -25,6 +25,8 @@ All GPU-using notebooks fall back to CPU automatically — training will be slow
 ## Module Summaries
 
 ### Module 01 — Dimensionality Reduction & Latent Space
+
+> **Moved:** This module is now taught in BiologyToBioimage notebook [17](../../BiologyToBioimage/notebooks/17_dimensionality_reduction_and_reconstruction.ipynb). The summary below describes the topic.
 
 A 512×512 fluorescence image is a point in a 262,144-dimensional space. Most of those dimensions are correlated, redundant, or dominated by noise. This module teaches you to find the small number of directions that actually matter — the principal components — and project every image onto them to obtain a compact representation that preserves the structure you care about.
 
@@ -51,6 +53,8 @@ Static images tell you what a cell looks like; time-lapse images tell you what i
 ---
 
 ### Module 03 — Image Segmentation
+
+> **Moved:** This module is now taught in BiologyToBioimage notebooks [18](../../BiologyToBioimage/notebooks/18_segmentation_classical.ipynb) and [19](../../BiologyToBioimage/notebooks/19_segmentation_deep.ipynb). The summary below describes the topic.
 
 Segmentation assigns a label to every pixel — the most granular spatial analysis possible. This module covers the full spectrum from zero-data-required classical methods to data-hungry but high-performance deep learning, and gives you the tools to make the right choice for your dataset size and annotation budget.
 
