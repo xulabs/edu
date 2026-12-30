@@ -64,13 +64,15 @@ def inverse_cca_candidates(opposing_images, own_selection, n_components=3,
     rhos=np.nan_to_num(rhos,nan=0.0)
     order=np.argsort(np.abs(rhos), kind='stable')
     # Compare original text embeddings to raw-space canonical text directions.
-    # CCA's y_weights_ are coefficients for standardized columns.
+    # Use y_rotations_, not y_weights_: from the second component on, weights
+    # apply to the *deflated* matrix, while rotations map the standardized input
+    # straight to the canonical variates.
     # Sign is arbitrary for a canonical pair; we preserve fitted sign and expose it.
     y_std=np.where(scaler_y.scale_ < 1e-12, 1., scaler_y.scale_)
     text_normalized=normalize_rows(text)
     output=[]
     for comp in order:
-        raw_direction=cca.y_weights_[:,comp] / y_std
+        raw_direction=cca.y_rotations_[:,comp] / y_std
         unit_dir=raw_direction / max(np.linalg.norm(raw_direction),1e-12)
         distances=text_normalized @ unit_dir
         j=int(np.argmax(distances))
