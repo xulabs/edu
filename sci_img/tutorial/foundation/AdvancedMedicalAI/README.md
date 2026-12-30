@@ -34,6 +34,7 @@ Case Study (Module 05 — clinical diagnostic assistant)
 | 9 | [`MedicalImageSegmentation`](MedicalImageSegmentation/) | Grayscale 2D medical image segmentation with MONAI U-Net on synthetic shapes | `Simple segmentation.ipynb` | No |
 | 10 | [`AcademicApproach`](AcademicApproach/) | Rigorous, reproducible evaluation, dataset splitting, and baseline habits | `academic_approach_medical_imaging_ml.ipynb` | No |
 | 11 | [`HistopathologyML`](HistopathologyML/) | A 19-notebook course in 8 concept folders: pathology and tissue biology, digital slides, stain physics (Macenko), patch classification, site shift, multiple-instance learning, foundation models (UNI, Virchow 2), capstone | `00_pathology_basics/…` → `07_capstone/…` (see its `COURSE_MAP.md`) | No (CPU ≈ 40 min for the whole course, T4 optional) |
+| 12 | [`MRIReconstruction`](MRIReconstruction/) | How MRI scanner data becomes an image, and faster scanning by undersampling: k-space, compressed sensing, a small CNN | `01_what_mri_measures.ipynb` → `11_real_scanner_data.ipynb` | No |
 
 ---
 
@@ -187,6 +188,10 @@ All notebooks use real H&E patches from two clinical centres (colorectal cancer,
 3. Train-and-test normalisation ≈ 0.81 and stain augmentation ≈ 0.85 at the other centre.
 4. Attention-MIL bag-level AUROC ≈ 0.99 on other-centre bags, with median instance-level localisation AUROC ≈ 0.89.
 5. A frozen public ViT stand-in probes at ≈ 0.88 on the other centre. The UNI / Virchow 2 rows depend on Hub access.
+
+### Module 12 — MRI Reconstruction from Scratch
+
+Eleven short, self-contained notebooks on how raw MRI scanner data (**k-space**) becomes an image, and how to scan faster by measuring less: Fourier encoding, undersampling and aliasing, compressed sensing, a small CNN with and without data consistency, noise, parallel imaging (SENSE), and why scores can mislead. Methods are tested on synthetic phantoms, the MNI152 template and one raw scan from M4Raw. Runs on CPU.
 
 ---
 
