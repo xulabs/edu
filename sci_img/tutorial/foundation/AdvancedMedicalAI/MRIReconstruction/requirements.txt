@@ -1,0 +1,7 @@
+numpy>=1.26
+matplotlib>=3.8
+torch>=2.2
+jupyterlab>=4
+nilearn>=0.10
+h5py>=3
+huggingface_hub>=0.20
