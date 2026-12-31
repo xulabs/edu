@@ -38,7 +38,7 @@ import math
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import ndimage as ndi
-from scipy.optimize import linear_sum_assignment
+from scipy.optimize import least_squares, linear_sum_assignment
 
 # ============================================================================
 # 1. Random, noise and image-formation primitives
@@ -1044,45 +1044,65 @@ def tirf_evanescent_intensity(z_nm: np.ndarray, penetration_depth_nm: float = 10
 
 def simulate_storm_acquisition(true_positions: np.ndarray, size: int = 120, n_frames: int = 400,
                                 on_prob: float = 0.02, psf_sigma: float = 2.2,
-                                noise_sigma: float = 0.02, upsample: int = 8, seed: int = 0) -> dict:
+                                noise_sigma: float = 0.02, upsample: int = 8, seed: int = 0,
+                                photons: float = 10.0, detect_threshold: float = 5.0) -> dict:
     """A SIMULATED single-molecule-localisation (STORM/PALM-style) acquisition: at each of
-    ``n_frames`` frames, only a random ``on_prob`` fraction of ``true_positions`` fluoresce
-    ('blink on'); each ON molecule is imaged with the usual diffraction-limited PSF blur and
-    noise, then sub-pixel localised (``fit_gaussian_spot``) from its own small patch. Returns
-    ``diffraction_limited`` (the plain sum of all frames: every molecule effectively on at once,
-    severely blurred together), ``localizations`` (all recovered sub-pixel positions, pooled
-    across frames) and ``super_resolved`` (localisations rendered onto an ``upsample``x finer
-    grid) — demonstrating that super-resolution comes from many sparse, localisable snapshots,
-    not any single sharper image."""
+    ``n_frames`` frames, a random ``on_prob`` fraction of ``true_positions`` blink on. Each ON
+    molecule adds a Gaussian PSF of total intensity ``photons`` at its exact (sub-pixel) position,
+    then camera noise is added. ``true_positions`` is used ONLY to make the frames: spots are then
+    found and fitted from each noisy frame alone, as in a real analysis.
+
+    A spot is a local maximum of the lightly smoothed frame standing ``detect_threshold`` noise
+    standard deviations above zero. A 2-D Gaussian is fitted around it, and fits whose width or
+    total intensity does not match one molecule (noise, or overlapping molecules) are rejected. Returns
+    ``diffraction_limited`` (the sum of all frames), ``localizations`` (n x 2, row, col) and
+    ``super_resolved`` (localisations rendered onto an ``upsample``x finer grid)."""
     rng = np.random.default_rng(seed)
     n_mol = len(true_positions)
     diffraction_limited = np.zeros((size, size))
     localizations = []
-    patch_r = int(np.ceil(4 * psf_sigma))
-    psf = gaussian_psf(psf_sigma)
+    half = int(np.ceil(2.5 * psf_sigma))
+    pixels = np.arange(size)
+    smooth_sigma = 0.6 * psf_sigma
+    # standard deviation of white noise after Gaussian smoothing
+    smooth_noise = noise_sigma / (2 * np.sqrt(np.pi) * smooth_sigma)
+
+    def residual(p, yy, xx, patch):
+        y, x, amp, sigma, background = p
+        spot = amp * np.exp(-((yy - y) ** 2 + (xx - x) ** 2) / (2 * sigma ** 2))
+        return (spot + background - patch).ravel()
+
     for _ in range(n_frames):
-        on = rng.random(n_mol) < on_prob
         frame = np.zeros((size, size))
-        for (y, x) in true_positions[on]:
-            iy, ix = int(round(y)), int(round(x))
-            if 0 <= iy < size and 0 <= ix < size:
-                frame[iy, ix] += 1.0
-        frame = blur_image(frame, psf)
-        frame = add_gaussian_noise(frame, noise_sigma, rng).clip(0, None)
+        for y, x in true_positions[rng.random(n_mol) < on_prob]:
+            gy = np.exp(-((pixels - y) ** 2) / (2 * psf_sigma ** 2))
+            gx = np.exp(-((pixels - x) ** 2) / (2 * psf_sigma ** 2))
+            frame += photons / (2 * np.pi * psf_sigma ** 2) * np.outer(gy, gx)
+        # keep negative noise values: clipping them would bias the background upwards
+        frame = add_gaussian_noise(frame, noise_sigma, rng)
         diffraction_limited += frame
-        for (y, x) in true_positions[on]:
-            iy, ix = int(round(y)), int(round(x))
-            y0, y1 = max(0, iy - patch_r), min(size, iy + patch_r + 1)
-            x0, x1 = max(0, ix - patch_r), min(size, ix + patch_r + 1)
-            patch = frame[y0:y1, x0:x1]
-            if patch.size == 0:
-                continue
-            cy, cx = fit_gaussian_spot(patch)
-            localizations.append((y0 + cy, x0 + cx))
-    localizations = np.array(localizations)
+
+        smooth = ndi.gaussian_filter(frame, smooth_sigma)
+        peaks = (smooth == ndi.maximum_filter(smooth, size=2 * half + 1)) & (
+            smooth > detect_threshold * smooth_noise)
+        for iy, ix in np.argwhere(peaks):
+            y0, y1 = max(0, iy - half), min(size, iy + half + 1)
+            x0, x1 = max(0, ix - half), min(size, ix + half + 1)
+            yy, xx = np.meshgrid(pixels[y0:y1], pixels[x0:x1], indexing="ij")
+            start = [iy, ix, max(frame[iy, ix], noise_sigma), psf_sigma, 0.0]
+            bounds = ([iy - 2, ix - 2, 0.0, 0.5 * psf_sigma, -np.inf],
+                      [iy + 2, ix + 2, np.inf, 2.0 * psf_sigma, np.inf])
+            fit = least_squares(residual, start, bounds=bounds, args=(yy, xx, frame[y0:y1, x0:x1]))
+            y, x, amp, sigma, _ = fit.x
+            intensity = 2 * np.pi * amp * sigma ** 2
+            # one molecule has the PSF's width and about ``photons`` of total intensity
+            if 0.8 * psf_sigma <= sigma <= 1.2 * psf_sigma and 0.6 * photons <= intensity <= 1.4 * photons:
+                localizations.append((y, x))
+
+    localizations = np.array(localizations).reshape(-1, 2)
     grid = size * upsample
     super_resolved = np.zeros((grid, grid))
-    for (y, x) in localizations:
+    for y, x in localizations:
         gy, gx = int(round(y * upsample)), int(round(x * upsample))
         if 0 <= gy < grid and 0 <= gx < grid:
             super_resolved[gy, gx] += 1.0
